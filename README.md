@@ -107,11 +107,52 @@ source venv/bin/activate  # On Windows use `venv\Scripts\activate`
 pip install -r requirements.txt
 ```
 
-3. Run the app:
-```bash
-streamlit run app.py
-```
-The dashboard will open at `http://localhost:8501`.
+## 🛠️ Tech Stack
+
+| Layer | Technologies |
+|---------|-------------|
+| Frontend | Streamlit, Custom CSS, HTML Components |
+| Machine Learning | Scikit-Learn, Random Forest, Isolation Forest |
+| Explainable AI | SHAP (TreeExplainer) |
+| Data Processing | Pandas, NumPy |
+| Simulation Engine | Monte Carlo Simulation, Digital Twin Analysis |
+| Visualization | Plotly Graph Objects |
+| Model Evaluation | OOB Validation, Fairness Audits, Stress Testing |
+| Data Sources | Public Infrastructure & Crowd Dynamics Datasets + 100,000+ Physics-Informed Synthetic Evacuation Simulations |
+| Deployment Architecture | Streamlit, Modular ML Inference Layer, FastAPI-Ready Design |
+| Future Infrastructure | PostgreSQL, Docker, GitHub Actions, AWS/GCP |
+
+---
+
+## 📈 Model Performance
+
+| Model | Purpose |
+|---------|---------|
+| Optimized Random Forest | Multi-Class Evacuation Risk Classification |
+| Random Forest Regressor | Evacuation Time Prediction |
+| Isolation Forest | Architectural Anomaly Detection |
+| SHAP TreeExplainer | Model Interpretability & Feature Attribution |
+
+---
+
+## 🎯 Key Capabilities
+
+✅ Predict evacuation risk before construction
+
+✅ Estimate evacuation completion time
+
+✅ Detect dangerous architectural bottlenecks
+
+✅ Identify anomalous building designs
+
+✅ Explain model decisions using SHAP
+
+✅ Compare infrastructure designs with Digital Twin simulations
+
+✅ Stress-test evacuation scenarios using Monte Carlo analysis
+
+---
+
 
 
 
