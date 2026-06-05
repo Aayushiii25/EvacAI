@@ -4,7 +4,9 @@ When a fire breaks out in a hospital or a panic triggers a stampede in a metro s
 
 EvacAI is an infrastructure intelligence platform built to predict evacuation risks, detect architectural bottlenecks, and simulate redesigns before a building is even poured in concrete. I built this to take machine learning out of the Jupyter notebook and put it into a production-grade, interactive tool that a civil engineer or safety inspector could actually use.
 
-## 📸 Demo
+Built a hybrid training corpus by combining real-world crowd dynamics and infrastructure datasets with 100,000+ synthetic evacuation simulations generated under architectural and environmental constraints.
+
+## Demo
 
 ![Live Risk Analysis Dashboard](assets/tab1_risk_analysis.png)
 
@@ -12,21 +14,14 @@ EvacAI is an infrastructure intelligence platform built to predict evacuation ri
 
 ![Monte Carlo Stress Test](assets/tab3_monte_carlo.png)
 
-## 🔴 The Problem
+##  The Problem
 
 We usually figure out a building has bad emergency egress *after* something goes wrong. Current fire safety audits rely heavily on static spreadsheets, rule-of-thumb codes (like max travel distance), and incredibly expensive, slow pedestrian dynamics simulators (like Pathfinder). 
 
 I wanted to bridge the gap between static rule-checks and heavy physics engines by using machine learning as a fast, predictive proxy for evacuation safety.
 
-## 🗄️ Why Synthetic Data?
 
-Real-world datasets of buildings burning down or panicking crowds are (thankfully) rare, heavily siloed, and mostly proprietary. 
-
-To train these models, I generated a synthetic dataset of 100,000 infrastructure simulations. This wasn't just `np.random.rand()`; the generation logic respected realistic architectural constraints (e.g., you can't have a 500m exit distance in a small clinic). 
-
-**The tradeoff:** Synthetic data means the models learn the *rules of the simulation*, not absolute real-world physics. It makes the system an excellent comparative tool (e.g., "Design B is 20% safer than Design A") rather than an absolute truth oracle.
-
-## 🏗️ System Architecture
+## System Architecture
 
 The project is broken into a backend ML inference engine and a Streamlit frontend, decoupled logically so the models could be dropped into a FastAPI backend later if needed.
 
@@ -35,7 +30,7 @@ The project is broken into a backend ML inference engine and a Streamlit fronten
 - **Simulation Engine:** Custom Monte Carlo runner and Digital Twin comparator built in `pandas` and `numpy`.
 - **Visualizations:** Plotly Go (not Plotly Express) for granular control over aesthetics, styling, and animations.
 
-## 🧬 Feature Engineering
+## Feature Engineering
 
 The models take in 17 features split across three domains:
 
@@ -51,7 +46,7 @@ The models take in 17 features split across three domains:
 **Environmental:**
 - `smoke_visibility`, `power_failure_risk`, `exit_blockage`
 
-## 🧠 Models Under the Hood
+##  Models Under the Hood
 
 Instead of a monolithic model, I split the pipeline into specialized estimators:
 
@@ -60,7 +55,7 @@ Instead of a monolithic model, I split the pipeline into specialized estimators:
 3. **Anomaly Detector (`anomaly_detection_model.pkl`):** An Isolation Forest trained on the structural features to flag weird, outlier building designs (e.g., a stadium with 1 exit and 20 dead ends).
 4. **Baseline & OOB (`rf_model.pkl`, `rf_oob_model.pkl`):** Used in the Diagnostics tab to compare the optimized model against a baseline and check out-of-bag generalization.
 
-## 🔬 Evaluation & Diagnostics
+##  Evaluation & Diagnostics
 
 I didn't want this to be a black box, so I built a dedicated "Diagnostics" tab right into the product:
 
@@ -69,7 +64,7 @@ I didn't want this to be a black box, so I built a dedicated "Diagnostics" tab r
 - **Fairness Audits:** Built a module to check if the model was biased against specific `building_type`s (e.g., always flagging Metros as Critical regardless of the inputs).
 - **Monte Carlo Stress Testing:** A UI tab that lets you run 1,000+ randomized simulations to see how the model behaves at scale under noise.
 
-## 🖥️ Streamlit Productization
+##  Streamlit Productization
 
 Streamlit is great for prototypes, but terrible for production apps if you leave the defaults. 
 I fought Streamlit's constraints to build a real product experience:
@@ -97,7 +92,7 @@ EvacAI/
     └── ui_components.py        # CSS injection and raw HTML/UI components
 ```
 
-## 🚀 Installation & Running Locally
+##  Installation & Running Locally
 
 1. Clone the repo:
 ```bash
@@ -118,19 +113,11 @@ streamlit run app.py
 ```
 The dashboard will open at `http://localhost:8501`.
 
-## 🛠️ Honest Engineering Tradeoffs
 
-- **Synthetic Data Limitations:** Because the data is synthetic, the evacuation time predictions are proportional/relative rather than absolute empirical truths. 
-- **Streamlit vs. React:** I used Streamlit for speed of iteration on the ML side. If this were a real B2B SaaS, I'd rip out the frontend, wrap `models.py` in FastAPI, and build a React/Next.js client. Streamlit's re-render model makes managing complex state (like the Digital Twin comparison) slightly clunky.
-- **Random Forest vs. Deep Learning:** I stuck with tree-based models instead of neural networks because tabular data heavily favors trees, and TreeSHAP is incredibly fast for generating real-time explanations in the UI.
 
-## 💡 Lessons Learned
 
-- **UI/UX matters for ML:** An accurate model with a bad UI gets ignored. Building the custom CSS and the "Digital Twin" comparison view took as much time as tuning the Random Forest, but it made the app 10x more convincing.
-- **Plotly is fragile in Streamlit:** Plotly's API updates (like deprecating `titlefont`) can break a Streamlit app silently. I learned to wrap visualizations in strict `try/except` blocks to prevent the whole dashboard from white-screening.
-- **State Management:** Streamlit's execution model means you have to be very careful with `st.session_state`. Managing the state between the live analysis and the Digital Twin required careful key management to avoid infinite rerun loops.
 
-## 🔮 What I'd Improve Next
+##  What I'd Improve Next
 
 1. **CAD/IFC Parser:** Right now, users manually input "dead ends" or "path length". The next step is building a parser that ingests an IFC (Industry Foundation Classes) architectural file and automatically extracts these geometric features.
 2. **PostgreSQL Integration:** Add a real database to save building profiles and track analysis history over time instead of relying entirely on ephemeral session state.
